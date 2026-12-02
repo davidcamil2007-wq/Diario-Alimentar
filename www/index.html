@@ -9,17 +9,18 @@
 @media (prefers-color-scheme:dark){:root{--bg:#121613;--card:#1b211d;--tx:#eaf0ea;--mu:#9aa79e;--ac:#55c08a;--ac2:#1f3328;--bd:#2c352f;--wa:#e8895e}.btn,.chip.on{color:#07140d}}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 90px}
-h1{font-size:20px;margin:6px 0 10px}h2{font-size:16px;margin:0 0 8px}
+h1{font-size:20px;margin:6px 0 10px}h2{font-size:17px;margin:4px 0 10px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
 .mu{color:var(--mu);font-size:13px}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav button{flex:1;padding:12px 2px;border:0;background:none;color:var(--mu);font:inherit;font-size:12px}
 nav button.on{color:var(--ac);font-weight:700}
 label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
-input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+input,select{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .btn{width:100%;padding:12px;border:0;border-radius:12px;background:var(--ac);color:#fff;font:inherit;font-weight:700;margin-top:10px}
 .btn.s{background:var(--ac2);color:var(--ac)}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit}
 .bar{height:12px;background:var(--ac2);border-radius:8px;overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:var(--ac);width:0}
 .big{font-size:30px;font-weight:800}
@@ -29,24 +30,40 @@ input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10
 .meal .t{flex:1}.x{border:0;background:none;color:var(--wa);font-size:18px;width:auto}
 .tip{background:var(--ac2);border-radius:10px;padding:10px;font-size:13px;margin-top:8px}
 .pk{background:var(--wa);color:#fff;border-radius:10px;padding:10px;font-size:13px;margin-top:8px}
-.chip{display:inline-block;width:auto;margin:3px 4px 3px 0;padding:7px 12px;border:1px solid var(--bd);border-radius:20px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px}
+.chip{display:inline-block;width:auto;margin:3px 4px 3px 0;padding:8px 12px;border:1px solid var(--bd);border-radius:20px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px}
 .chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .rc{border-top:1px solid var(--bd);padding:10px 0}.rc b{display:block}
 .hide{display:none}#prev{max-width:100%;max-height:160px;border-radius:10px;margin-top:8px}
 </style>
 </head>
 <body>
+
+<section id='wiz' class='hide'>
+ <h1>Vamos montar o seu plano</h1>
+ <div class='card' id='wizbody'></div>
+ <div class='mu'>Suas respostas ficam salvas só neste celular. As contas são estimativas gerais e não substituem médico ou nutricionista.</div>
+</section>
+
+<div id='app' class='hide'>
 <h1>Diário Alimentar</h1>
 
 <section id='hoje'>
  <div class='card'>
-  <div class='mu'>Calorias de hoje</div>
-  <div class='big'><span id='c'>0</span> <span class='mu'>/ <span id='m'>-</span> kcal</span></div>
-  <div class='bar'><i id='bc'></i></div>
-  <div class='mu'>Proteína: <b id='p'>0</b> / <b id='mp'>-</b> g · Água: <b id='a'>0</b> / 2,5 L</div>
-  <div class='bar'><i id='bp'></i></div>
-  <div class='row'><button class='btn s' onclick='agua(0.25)'>+ 250 ml</button><button class='btn s' onclick='agua(-0.25)'>- 250 ml</button></div>
+  <div class='mu' id='ola'></div>
+  <div class='mu'>Seu plano de hoje</div>
+  <div class='big'><span id='m'>-</span> <span class='mu'>kcal</span></div>
+  <div class='mu'>Proteína <b id='mp'>-</b> g · Água <b id='ma'>-</b> L</div>
   <div class='pk hide' id='pico'></div>
+ </div>
+ <div class='card'>
+  <h2>Tudo que você comeu e bebeu hoje</h2>
+  <div class='big'><span id='c'>0</span> <span class='mu'>kcal no total</span></div>
+  <div class='bar'><i id='bc'></i></div>
+  <div class='mu'>Comidas <b id='cf'>0</b> kcal · Bebidas <b id='cb'>0</b> kcal</div>
+  <div class='mu' style='margin-top:6px'>Proteína <b id='p'>0</b> / <span id='mp2'>-</span> g</div>
+  <div class='bar'><i id='bp'></i></div>
+  <div class='mu'>Água <b id='a'>0</b> / <span id='ma2'>-</span> L</div>
+  <div class='bar'><i id='ba'></i></div>
   <div class='tip' id='tip'></div>
  </div>
  <div class='card'>
@@ -65,7 +82,13 @@ input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10
   <select id='tipo'><option>Café da manhã</option><option>Lanche da manhã</option><option>Almoço</option><option>Lanche da tarde</option><option>Jantar</option><option>Ceia</option></select>
   <button class='btn' onclick='add()'>Salvar refeição</button>
  </div>
- <div class='card'><h2>Refeições de hoje</h2><div id='lista' class='mu'></div></div>
+ <div class='card'>
+  <h2>Bebidas</h2>
+  <div class='mu'>Toque para registrar uma bebida.</div>
+  <div id='bebs'></div>
+  <button class='btn s' onclick='agua(-0.25)'>Desfazer 250 ml de água</button>
+ </div>
+ <div class='card'><h2>Registros de hoje</h2><div id='lista' class='mu'></div></div>
 </section>
 
 <section id='lembretes' class='hide'>
@@ -75,24 +98,7 @@ input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10
   <div id='hrs'></div>
   <div class='row'><input type='time' id='novo'><button class='btn s' style='margin-top:0' onclick='addH()'>Adicionar</button></div>
   <button class='btn' onclick='agendar()'>Salvar e agendar no celular</button>
-  <div class='tip'>Toque em salvar sempre que mudar os horários ou o dia da aplicação. Os avisos tocam mesmo com o app fechado.</div>
- </div>
-</section>
-
-<section id='perfil' class='hide'>
- <div class='card'>
-  <h2>Meu perfil e meta</h2>
-  <div class='row'><div><label>Sexo</label><select id='sx'><option value='m'>Homem</option><option value='f'>Mulher</option></select></div><div><label>Idade</label><input id='id' type='number' inputmode='numeric'></div></div>
-  <div class='row'><div><label>Peso (kg)</label><input id='pe' type='number' inputmode='decimal'></div><div><label>Altura (cm)</label><input id='al' type='number' inputmode='numeric'></div></div>
-  <label>Atividade</label>
-  <select id='at'><option value='1.2'>Sedentário</option><option value='1.375'>Leve (1 a 3x/semana)</option><option value='1.55'>Moderada (3 a 5x/semana)</option><option value='1.725'>Alta</option></select>
-  <label>Déficit calórico</label>
-  <select id='df'><option value='0'>Manter peso</option><option value='0.1'>Leve (10%)</option><option value='0.15'>Moderado (15%)</option><option value='0.2'>Maior (20%)</option></select>
-  <label>Dia da semana em que aplico a caneta</label>
-  <select id='ap'><option value=''>Não informar</option><option value='0'>Domingo</option><option value='1'>Segunda</option><option value='2'>Terça</option><option value='3'>Quarta</option><option value='4'>Quinta</option><option value='5'>Sexta</option><option value='6'>Sábado</option></select>
-  <div class='mu'>Nos 3 dias seguintes à aplicação a meta de proteína sobe e o app avisa.</div>
-  <button class='btn' onclick='salvaPerfil()'>Calcular meta</button>
-  <div class='tip' id='res'>Preencha para calcular. É uma estimativa geral e não substitui médico ou nutricionista.</div>
+  <div class='tip'>Toque em salvar sempre que mudar os horários ou refizer o questionário. Os avisos tocam mesmo com o app fechado.</div>
  </div>
 </section>
 
@@ -104,9 +110,19 @@ input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10
 
 <section id='hist' class='hide'><div class='card'><h2>Últimos 7 dias</h2><div id='h7'></div></div></section>
 
+<section id='perfil' class='hide'>
+ <div class='card'>
+  <h2>Meu plano</h2>
+  <div id='plano2' class='mu'></div>
+  <button class='btn' onclick='refazer()'>Refazer o questionário</button>
+  <div class='tip'>Estimativa geral. Não substitui médico ou nutricionista.</div>
+ </div>
+</section>
+
 <nav>
- <button class='on' data-s='hoje'>Hoje</button><button data-s='lembretes'>Lembretes</button><button data-s='perfil'>Meta</button><button data-s='rec'>Receitas</button><button data-s='hist'>Histórico</button>
+ <button class='on' data-s='hoje'>Hoje</button><button data-s='lembretes'>Lembretes</button><button data-s='rec'>Receitas</button><button data-s='hist'>Histórico</button><button data-s='perfil'>Plano</button>
 </nav>
+</div>
 
 <script src='alimentos.js'></script>
 <script>
@@ -114,8 +130,15 @@ var URL_WORKER='COLE_AQUI_O_ENDERECO_DO_WORKER';
 var KEY='diario_alimentar_v2';
 var S={perfil:null,dias:{},horas:['08:00','10:30','12:30','15:30','19:00'],despensa:[]};
 try{var r0=localStorage.getItem(KEY);if(r0)S=Object.assign(S,JSON.parse(r0))}catch(e){}
-var ING=['ovo','frango','carne moída','arroz','feijão','macarrão','batata','mandioca','cenoura','tomate','queijo','leite','iogurte','banana','aveia','pão','atum','couve','abobrinha','whey'];
+var ING=['ovo','ovo cozido','frango','carne moída','linguiça','arroz','arroz temperado','feijão','feijoada','feijão tropeiro','macarrão','batata','mandioca','farinha de mandioca','cenoura','tomate','alface','couve','abobrinha','queijo','leite','iogurte','banana','aveia','pão','atum','sardinha','whey'];
 var REC=[
+{n:'Ovo cozido com sal',i:['ovo'],k:78,p:6,l:1,s:'Cozinhe o ovo por 8 a 10 minutos em água fervendo, esfrie e descasque. Tempere com sal e pimenta.'},
+{n:'Arroz temperado com ovo cozido',i:['arroz temperado','ovo'],k:300,p:10,s:'Sirva o arroz temperado com 1 ou 2 ovos cozidos cortados ao meio.'},
+{n:'Arroz temperado com frango',i:['arroz temperado','frango'],k:420,p:42,s:'Grelhe ou desfie o frango e sirva sobre o arroz temperado, com salada.'},
+{n:'Feijoada com arroz e couve',i:['feijoada','arroz','couve'],k:690,p:33,s:'Sirva a feijoada com arroz e couve refogada no alho. Prato forte, bom para o almoço.'},
+{n:'Feijão tropeiro com ovo',i:['feijão tropeiro','ovo'],k:430,p:20,s:'Esquente o tropeiro e coloque 1 ovo frito ou cozido por cima.'},
+{n:'Tropeiro com couve e linguiça',i:['feijão tropeiro','couve','linguiça'],k:520,p:24,s:'Esquente o tropeiro, junte couve refogada e linguiça grelhada em rodelas.'},
+{n:'Salada de ovo cozido e atum',i:['ovo','atum','tomate'],k:260,p:36,l:1,s:'Misture ovo cozido picado, atum escorrido e tomate. Tempere com azeite, limão e sal.'},
 {n:'Omelete de queijo e tomate',i:['ovo','queijo','tomate'],k:280,p:20,s:'Bata 2 ovos, junte tomate picado e queijo e frite com pouco óleo até firmar.'},
 {n:'Frango desfiado com arroz',i:['frango','arroz','tomate'],k:420,p:38,s:'Cozinhe e desfie o frango. Refogue com alho, cebola e tomate e sirva com arroz.'},
 {n:'Caldo de frango com legumes',i:['frango','cenoura','batata'],k:250,p:28,l:1,s:'Cozinhe frango, cenoura e batata em cubos com sal e alho. Fácil de tomar quando falta apetite.'},
@@ -124,24 +147,59 @@ var REC=[
 {n:'Carne moída com abobrinha',i:['carne moída','abobrinha','tomate'],k:350,p:30,s:'Refogue a carne com alho e cebola, junte abobrinha e tomate e cozinhe até secar.'},
 {n:'Ovos mexidos com couve',i:['ovo','couve'],k:220,p:14,s:'Refogue a couve picada, junte 2 ovos batidos e mexa até cozinhar.'},
 {n:'Atum com batata amassada',i:['atum','batata'],k:330,p:28,l:1,s:'Cozinhe e amasse a batata e misture o atum escorrido com tempero.'},
+{n:'Sardinha com arroz e tomate',i:['sardinha','arroz','tomate'],k:420,p:26,s:'Escorra a sardinha, misture com tomate picado e sirva com arroz.'},
 {n:'Arroz, feijão e ovo',i:['feijão','arroz','ovo'],k:480,p:22,s:'Arroz, feijão e um ovo cozido ou frito com pouco óleo.'},
 {n:'Panqueca de banana e aveia',i:['banana','aveia','ovo'],k:290,p:13,s:'Amasse 1 banana, misture 1 ovo e 3 colheres de aveia e doure dos dois lados.'},
 {n:'Macarrão com carne moída',i:['macarrão','carne moída','tomate'],k:480,p:30,s:'Cozinhe o macarrão. Refogue a carne com tomate e misture.'},
 {n:'Sopa de mandioca com frango',i:['mandioca','frango','cenoura'],k:380,p:30,l:1,s:'Cozinhe mandioca, cenoura e frango e amasse parte da mandioca para engrossar.'},
 {n:'Pão com ovo e queijo',i:['pão','ovo','queijo'],k:340,p:20,s:'Monte o sanduíche com ovo mexido e queijo e grelhe na frigideira.'}
 ];
+var BEB=[['Água 250 ml',0,0,1],['Café sem açúcar',5,0],['Café com leite',70,3],['Suco natural',110,2],['Leite',120,6],['Vitamina de banana',200,7],['Água de coco',45,0],['Refrigerante',140,0],['Refrigerante zero',0,0],['Cerveja',140,1]];
+var STEPS=[
+{k:'nome',q:'Como você se chama?',t:'text',ph:'Seu nome'},
+{k:'sx',q:'Qual o seu sexo?',t:'ch',o:[['m','Homem'],['f','Mulher']]},
+{k:'id',q:'Qual a sua idade?',t:'num',ph:'Anos',min:14,max:100},
+{k:'pe',q:'Qual o seu peso atual?',t:'num',ph:'Quilos (kg)',min:30,max:300},
+{k:'al',q:'Qual a sua altura?',t:'num',ph:'Centímetros (cm)',min:120,max:230},
+{k:'at',q:'Como é a sua rotina de atividade?',t:'ch',o:[[1.2,'Sedentário, quase não me movimento'],[1.375,'Leve, exercício 1 a 3 vezes por semana'],[1.55,'Moderada, exercício 3 a 5 vezes por semana'],[1.725,'Alta, exercício quase todo dia']]},
+{k:'df',q:'Qual o seu objetivo?',t:'ch',o:[[0,'Manter o peso'],[0.1,'Perder peso devagar'],[0.15,'Perder peso moderado'],[0.2,'Perder peso mais rápido']]},
+{k:'cn',q:'Você usa caneta emagrecedora semanal, como a tirzepatida?',t:'ch',o:[['n','Não'],['s','Sim']]},
+{k:'ap',q:'Em qual dia da semana você aplica?',t:'ch',o:[[0,'Domingo'],[1,'Segunda'],[2,'Terça'],[3,'Quarta'],[4,'Quinta'],[5,'Sexta'],[6,'Sábado']],se:function(d){return d.cn==='s'}}
+];
+var W={i:0,d:{},h:[]};
 function $(i){return document.getElementById(i)}
 function ds(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dia(k){k=k||ds(new Date());if(!S.dias[k])S.dias[k]={m:[],agua:0};return S.dias[k]}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Memória cheia. Apague refeições antigas.')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Memória cheia. Apague registros antigos.')}}
+function vl(n){return String(n).replace('.',',')}
 (function limpa(){var lim=new Date();lim.setDate(lim.getDate()-30);var L=ds(lim);Object.keys(S.dias).forEach(function(k){if(k<L)S.dias[k].m.forEach(function(x){x.f=''})})})();
-var foto='',fotoB64='';
-var ALL=window.ALIMENTOS||[];
-function filtra(){var q=$('q').value.toLowerCase();var s=$('sel');s.innerHTML=`<option value=''>Escolher...</option>`;ALL.forEach(function(f,i){if(!q||f[0].toLowerCase().indexOf(q)>=0){if(s.options.length<40){var o=document.createElement('option');o.value=i;o.textContent=f[0]+' · '+f[1]+' kcal';s.appendChild(o)}}})}
+
+function visiveis(){return STEPS.filter(function(s){return !s.se||s.se(W.d)})}
+function wiz(){var s=STEPS[W.i],v=visiveis(),n=v.indexOf(s)+1,B=$('wizbody');
+ var h=`<div class='mu'>Pergunta ${n} de ${v.length}</div><h2 id='wq'></h2>`;
+ if(s.t==='ch'){h+=s.o.map(function(o,j){return `<button class='opt' onclick='ch(${j})'>${o[1]}</button>`}).join('')}
+ else{h+=`<input id='wi' type='${s.t==='num'?'number':'text'}' inputmode='${s.t==='num'?'decimal':'text'}' step='any' placeholder='${s.ph}'><button class='btn' onclick='nx()'>Próximo</button>`}
+ if(W.h.length)h+=`<button class='btn s' onclick='bk()'>Voltar</button>`;
+ B.innerHTML=h;$('wq').textContent=s.q;var i=$('wi');if(i&&W.d[s.k]!==undefined)i.value=W.d[s.k]}
+function avanca(){W.h.push(W.i);var j=W.i+1;while(j<STEPS.length&&STEPS[j].se&&!STEPS[j].se(W.d))j++;if(j>=STEPS.length){fim();return}W.i=j;wiz()}
+function bk(){if(W.h.length){W.i=W.h.pop();wiz()}}
+function ch(j){var s=STEPS[W.i];W.d[s.k]=s.o[j][0];avanca()}
+function nx(){var s=STEPS[W.i],v=$('wi').value.trim();if(s.t==='num'){var n=Number(String(v).replace(',','.'));if(!n||n<s.min||n>s.max){alert('Informe um valor entre '+s.min+' e '+s.max+'.');return}W.d[s.k]=n}else{W.d[s.k]=v}avanca()}
+function fim(){var d=W.d;S.perfil={nome:d.nome||'',sx:d.sx,id:d.id,pe:d.pe,al:d.al,at:d.at,df:d.df,cn:d.cn,ap:d.cn==='s'?String(d.ap):''};save();var m=meta();
+ $('wizbody').innerHTML=`<h2>Seu plano está pronto</h2><div class='big'>${m.kcal} <span class='mu'>kcal por dia</span></div><div class='mu'>Proteína ${m.prot} g · Água ${vl(m.agua)} L</div><div class='tip'>Gasto estimado: ${m.tdee} kcal por dia.${m.low?' A meta foi elevada ao mínimo seguro. Não coma menos que isso sem acompanhamento.':''} Depois, na aba Lembretes, toque em Salvar e agendar para ativar os avisos no celular.</div><button class='btn' onclick='boot()'>Começar</button>`}
+function refazer(){if(confirm('Refazer o questionário? Seus registros de comida são mantidos.')){S.perfil=null;save();boot()}}
+function boot(){if(S.perfil){$('wiz').classList.add('hide');$('app').classList.remove('hide');filtra();render()}else{$('app').classList.add('hide');$('wiz').classList.remove('hide');W={i:0,d:{},h:[]};wiz()}}
+
+function dAp(){var p=S.perfil;if(!p||p.cn!=='s'||p.ap===undefined||p.ap==='')return -1;return (new Date().getDay()-Number(p.ap)+7)%7}
+function pico(){var d=dAp();return d>=1&&d<=3}
+function meta(){var p=S.perfil;if(!p)return null;var bmr=10*p.pe+6.25*p.al-5*p.id+(p.sx==='m'?5:-161);var t=bmr*p.at;var k=Math.round(t*(1-p.df));var piso=p.sx==='m'?1500:1200;var low=k<piso;if(low)k=piso;var ag=Math.min(3.5,Math.max(2,Math.round(p.pe*35/250)/4));return{tdee:Math.round(t),kcal:k,prot:Math.round(p.pe*(pico()?1.7:1.4)),low:low,agua:ag}}
+
+var foto='',fotoB64='',ALL=window.ALIMENTOS||[];
+function filtra(){var q=$('q').value.toLowerCase(),s=$('sel');s.innerHTML=`<option value=''>Escolher...</option>`;ALL.forEach(function(f,i){if(!q||f[0].toLowerCase().indexOf(q)>=0){if(s.options.length<40){var o=document.createElement('option');o.value=i;o.textContent=f[0]+' · '+f[1]+' kcal';s.appendChild(o)}}})}
 function pick(){var v=$('sel').value;if(v==='')return;var f=ALL[v];$('nome').value=f[0];$('kcal').value=f[1];$('prot').value=f[2]}
 $('foto').onchange=function(e){var f=e.target.files[0];if(!f)return;var img=new Image();img.onload=function(){function red(m,q){var s=Math.min(1,m/Math.max(img.width,img.height));var c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}foto=red(360,0.6);fotoB64=red(800,0.7).split(',')[1];$('prev').src=foto;$('prev').classList.remove('hide')};img.src=URL.createObjectURL(f)};
 async function analisar(){if(!fotoB64){alert('Tire ou escolha uma foto primeiro.');return}
- if(URL_WORKER.indexOf('http')!==0){alert('Configure URL_WORKER no código do app.');return}
+ if(URL_WORKER.indexOf('http')!==0){alert('A análise por foto ainda não foi configurada neste app.');return}
  $('st').textContent='Analisando a foto...';
  try{var r=await fetch(URL_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({imagem:fotoB64})});var d=await r.json();if(d.erro)throw new Error(d.erro);
   $('nome').value=(d.itens||[]).map(function(x){return x.nome+' ('+x.porcao+')'}).join(', ');$('kcal').value=d.total_kcal||0;$('prot').value=d.total_proteina_g||0;
@@ -150,43 +208,46 @@ async function analisar(){if(!fotoB64){alert('Tire ou escolha uma foto primeiro.
 function add(){var k=Number($('kcal').value)||0;if(!k&&!$('nome').value&&!foto){alert('Informe a descrição, as calorias ou uma foto.');return}
  dia().m.push({t:$('tipo').value,n:$('nome').value||$('tipo').value,k:k,p:Number($('prot').value)||0,f:foto,h:new Date().toTimeString().slice(0,5)});
  save();foto='';fotoB64='';$('prev').classList.add('hide');$('st').textContent='';['foto','nome','kcal','prot','q'].forEach(function(i){$(i).value=''});filtra();render()}
+function beb(i){var b=BEB[i];if(b[3]){agua(0.25);return}dia().m.push({t:'Bebida',n:b[0],k:b[1],p:b[2],f:'',h:new Date().toTimeString().slice(0,5)});save();render()}
 function del(i){dia().m.splice(i,1);save();render()}
 function agua(v){var d=dia();d.agua=Math.max(0,Math.round((d.agua+v)*100)/100);save();render()}
-function dAp(){var p=S.perfil;if(!p||p.ap===undefined||p.ap==='')return -1;return (new Date().getDay()-Number(p.ap)+7)%7}
-function pico(){var d=dAp();return d>=1&&d<=3}
-function meta(){var p=S.perfil;if(!p)return null;var bmr=10*p.pe+6.25*p.al-5*p.id+(p.sx==='m'?5:-161);var t=bmr*p.at;var k=Math.round(t*(1-p.df));var piso=p.sx==='m'?1500:1200;var low=k<piso;if(low)k=piso;return{tdee:Math.round(t),kcal:k,prot:Math.round(p.pe*(pico()?1.7:1.4)),low:low}}
-function salvaPerfil(){var p={sx:$('sx').value,id:+$('id').value,pe:+$('pe').value,al:+$('al').value,at:+$('at').value,df:+$('df').value,ap:$('ap').value};if(!p.id||!p.pe||!p.al){alert('Preencha idade, peso e altura.');return}S.perfil=p;save();var m=meta();$('res').textContent='Gasto estimado: '+m.tdee+' kcal/dia. Meta: '+m.kcal+' kcal/dia e cerca de '+m.prot+' g de proteína.'+(m.low?' A meta foi elevada ao mínimo seguro; não coma menos que isso sem acompanhamento.':'')+' Estimativa geral, não substitui médico ou nutricionista.';render()}
+
 function LN(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications}
 async function agendar(){var L=LN();if(!L){alert('Os lembretes nativos funcionam só no app instalado.');return}
  var pm=await L.requestPermissions();if(pm.display!=='granted'){alert('Permita as notificações nas configurações do celular.');return}
  var pend=await L.getPending();if(pend.notifications.length)await L.cancel({notifications:pend.notifications});
  var n=[];S.horas.forEach(function(h,i){var p=h.split(':');n.push({id:i+1,title:'Hora de comer',body:'Mesmo sem fome, coma algo com proteína.',schedule:{on:{hour:+p[0],minute:+p[1]},allowWhileIdle:true}})});
- if(S.perfil&&S.perfil.ap!==undefined&&S.perfil.ap!==''){n.push({id:100,title:'Dia da aplicação',body:'Hoje é o dia da caneta. Capriche na água e na proteína.',schedule:{on:{weekday:Number(S.perfil.ap)+1,hour:8,minute:0},allowWhileIdle:true}})}
+ if(S.perfil&&S.perfil.cn==='s'&&S.perfil.ap!==''){n.push({id:100,title:'Dia da aplicação',body:'Hoje é o dia da caneta. Capriche na água e na proteína.',schedule:{on:{weekday:Number(S.perfil.ap)+1,hour:8,minute:0},allowWhileIdle:true}})}
  await L.schedule({notifications:n});alert('Lembretes agendados: '+n.length)}
 function addH(){var v=$('novo').value;if(v&&S.horas.indexOf(v)<0){S.horas.push(v);save();render()}}
 function addD(){var v=$('outro').value.trim().toLowerCase();if(v&&S.despensa.indexOf(v)<0){S.despensa.push(v);$('outro').value='';save();rec()}}
+function tem(x){return S.despensa.indexOf(x)>=0||(x==='ovo'&&S.despensa.indexOf('ovo cozido')>=0)}
 function usa(i){var r=REC[i];$('nome').value=r.n;$('kcal').value=r.k;$('prot').value=r.p;document.querySelector('nav button[data-s=hoje]').click()}
 function rec(){var A=$('desp');A.innerHTML='';
  ING.concat(S.despensa.filter(function(x){return ING.indexOf(x)<0})).forEach(function(x){var b=document.createElement('button');b.className='chip'+(S.despensa.indexOf(x)>=0?' on':'');b.textContent=x;b.onclick=function(){var i=S.despensa.indexOf(x);if(i>=0)S.despensa.splice(i,1);else S.despensa.push(x);save();rec()};A.appendChild(b)});
  var L=$('recs');L.innerHTML='';var pk=pico();
- var R=REC.map(function(r,i){var f=r.i.filter(function(x){return S.despensa.indexOf(x)<0});return{r:r,i:i,f:f,sc:-f.length+(pk&&(r.l||r.p>=28)?0.5:0)}}).filter(function(o){return o.r.i.length-o.f.length>=2}).sort(function(a,b){return b.sc-a.sc});
+ var R=REC.map(function(r,i){var f=r.i.filter(function(x){return !tem(x)});return{r:r,i:i,f:f,sc:-f.length+(pk&&(r.l||r.p>=28)?0.5:0)}}).filter(function(o){return o.r.i.length-o.f.length>=Math.min(2,o.r.i.length)}).sort(function(a,b){return b.sc-a.sc});
  if(!R.length){L.textContent='Marque pelo menos 2 ingredientes que você tem em casa.';return}
  if(pk){var n=document.createElement('div');n.className='pk';n.textContent='Pico da caneta: receitas leves e com mais proteína aparecem primeiro.';L.appendChild(n)}
  R.forEach(function(o){var e=document.createElement('div');e.className='rc';e.innerHTML=`<b></b><div class='mu st'></div><div class='mu mm'></div><div class='mu sp'></div><button class='btn s'>Usar na refeição</button>`;e.querySelector('b').textContent=o.r.n;e.querySelector('.st').textContent=o.f.length?'Falta: '+o.f.join(', '):'Você tem tudo';e.querySelector('.mm').textContent=o.r.k+' kcal · '+o.r.p+' g de proteína'+(o.r.l?' · leve':'');e.querySelector('.sp').textContent=o.r.s;e.querySelector('button').onclick=function(){usa(o.i)};L.appendChild(e)})}
-function render(){rec();var d=dia(),m=meta(),c=0,p=0;d.m.forEach(function(x){c+=x.k;p+=x.p});
- $('c').textContent=c;$('p').textContent=p;$('a').textContent=String(d.agua).replace('.',',');
- $('m').textContent=m?m.kcal:'-';$('mp').textContent=m?m.prot:'-';
- $('bc').style.width=m?Math.min(100,c/m.kcal*100)+'%':'0';$('bp').style.width=m?Math.min(100,p/m.prot*100)+'%':'0';
- var t='Defina sua meta na aba Meta.';if(m){var f=m.kcal-c;t=f>0?'Faltam '+f+' kcal e '+Math.max(0,m.prot-p)+' g de proteína. Priorize proteína em cada refeição.':'Meta de calorias atingida hoje.'}
- $('tip').textContent=t;
- var dd=dAp(),B=$('pico');if(dd===0){B.textContent='Dia da aplicação: hidrate-se bem e faça refeições leves e proteicas, em porções pequenas.';B.classList.remove('hide')}else if(dd>=1&&dd<=3){B.textContent='Pico da caneta (dia '+dd+' de 3): o apetite cai mais. Meta de proteína aumentada para '+(m?m.prot:'-')+' g. Prefira proteína fácil de comer: ovo, iogurte, whey, caldo de frango, atum. Coma devagar, em porções pequenas, a cada 3 horas. Se houver vômito persistente, avise seu médico.';B.classList.remove('hide')}else B.classList.add('hide');
- $('lista').innerHTML=d.m.length?'':'Nenhuma ainda.';
- d.m.forEach(function(x,i){var e=document.createElement('div');e.className='meal';e.innerHTML=(x.f?`<img src='${x.f}' alt=''>`:`<div class='ph'>🍽️</div>`)+`<div class='t'><b></b><div class='mu'></div></div><button class='x' onclick='del(${i})'>✕</button>`;e.querySelector('b').textContent=x.n;e.querySelector('.mu').textContent=x.t+' · '+x.h+' · '+x.k+' kcal · '+x.p+' g prot.';$('lista').appendChild(e)});
+
+function render(){rec();var d=dia(),m=meta(),cf=0,cb=0,p=0;if(!m)return;
+ d.m.forEach(function(x){if(x.t==='Bebida')cb+=x.k;else cf+=x.k;p+=x.p});var c=cf+cb;
+ $('ola').textContent=S.perfil.nome?'Olá, '+S.perfil.nome:'';
+ $('m').textContent=m.kcal;$('mp').textContent=m.prot;$('ma').textContent=vl(m.agua);$('mp2').textContent=m.prot;$('ma2').textContent=vl(m.agua);
+ $('c').textContent=c;$('cf').textContent=cf;$('cb').textContent=cb;$('p').textContent=p;$('a').textContent=vl(d.agua);
+ $('bc').style.width=Math.min(100,c/m.kcal*100)+'%';$('bp').style.width=Math.min(100,p/m.prot*100)+'%';$('ba').style.width=Math.min(100,d.agua/m.agua*100)+'%';
+ var f=m.kcal-c;$('tip').textContent=f>0?'Faltam '+f+' kcal e '+Math.max(0,m.prot-p)+' g de proteína. Priorize proteína em cada refeição.':'Meta de calorias atingida hoje.';
+ var dd=dAp(),B=$('pico');if(dd===0){B.textContent='Dia da aplicação: hidrate-se bem e faça refeições leves e proteicas, em porções pequenas.';B.classList.remove('hide')}else if(dd>=1&&dd<=3){B.textContent='Pico da caneta (dia '+dd+' de 3): o apetite cai mais. Meta de proteína aumentada para '+m.prot+' g. Prefira proteína fácil de comer: ovo, iogurte, whey, caldo de frango, atum. Coma devagar, em porções pequenas, a cada 3 horas. Se houver vômito persistente, avise seu médico.';B.classList.remove('hide')}else B.classList.add('hide');
+ var bb=$('bebs');bb.innerHTML='';BEB.forEach(function(b,i){var e=document.createElement('button');e.className='chip';e.textContent=b[0]+(b[3]?'':' · '+b[1]+' kcal');e.onclick=function(){beb(i)};bb.appendChild(e)});
+ $('lista').innerHTML=d.m.length?'':'Nenhum registro ainda.';
+ d.m.forEach(function(x,i){var e=document.createElement('div');e.className='meal';e.innerHTML=(x.f?`<img src='${x.f}' alt=''>`:`<div class='ph'>${x.t==='Bebida'?'🥤':'🍽️'}</div>`)+`<div class='t'><b></b><div class='mu'></div></div><button class='x' onclick='del(${i})'>✕</button>`;e.querySelector('b').textContent=x.n;e.querySelector('.mu').textContent=x.t+' · '+x.h+' · '+x.k+' kcal · '+x.p+' g prot.';$('lista').appendChild(e)});
  var h=$('hrs');h.innerHTML='';S.horas.slice().sort().forEach(function(x){var e=document.createElement('div');e.className='meal';e.innerHTML=`<div class='t'><b>${x}</b></div><button class='x'>✕</button>`;e.querySelector('button').onclick=function(){S.horas=S.horas.filter(function(y){return y!==x});save();render()};h.appendChild(e)});
- var H=$('h7');H.innerHTML='';for(var i=0;i<7;i++){var dt=new Date();dt.setDate(dt.getDate()-i);var k=ds(dt),dy=S.dias[k],tc=0,tp=0;if(dy)dy.m.forEach(function(x){tc+=x.k;tp+=x.p});var e=document.createElement('div');e.className='meal';e.innerHTML=`<div class='t'><b>${k.split('-').reverse().slice(0,2).join('/')}</b><div class='mu'>${tc}${m?' / '+m.kcal:''} kcal · ${tp} g prot.</div></div>`;H.appendChild(e)}}
-document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('on',x===b)});['hoje','lembretes','perfil','rec','hist'].forEach(function(s){$(s).classList.toggle('hide',s!==b.dataset.s)})}});
-if(S.perfil){var p0=S.perfil;$('sx').value=p0.sx;$('id').value=p0.id;$('pe').value=p0.pe;$('al').value=p0.al;$('at').value=p0.at;$('df').value=p0.df;$('ap').value=p0.ap===undefined?'':p0.ap}
-filtra();render();
+ var H=$('h7');H.innerHTML='';for(var i=0;i<7;i++){var dt=new Date();dt.setDate(dt.getDate()-i);var k=ds(dt),dy=S.dias[k],tc=0,tp=0;if(dy)dy.m.forEach(function(x){tc+=x.k;tp+=x.p});var e=document.createElement('div');e.className='meal';e.innerHTML=`<div class='t'><b>${k.split('-').reverse().slice(0,2).join('/')}</b><div class='mu'>${tc} / ${m.kcal} kcal · ${tp} g prot.</div></div>`;H.appendChild(e)}
+ var pf=S.perfil;$('plano2').textContent=(pf.nome?pf.nome+', ':'')+'meta de '+m.kcal+' kcal por dia, '+m.prot+' g de proteína e '+vl(m.agua)+' L de água. Gasto estimado: '+m.tdee+' kcal por dia. '+pf.pe+' kg, '+pf.al+' cm, '+pf.id+' anos.'+(pf.cn==='s'?' Aplicação semanal registrada.':'')}
+
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('on',x===b)});['hoje','lembretes','rec','hist','perfil'].forEach(function(s){$(s).classList.toggle('hide',s!==b.dataset.s)})}});
+boot();
 </script>
 </body>
 </html>
